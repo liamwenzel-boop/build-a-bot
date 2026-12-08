@@ -1,8 +1,8 @@
-# Publishes web/ to GitHub Pages on every push to main.
+# Publishes web/ to GitHub Pages on every push to main or claude/build-a-bot-pages.
 name: Deploy web app to Pages
 on:
   push:
-    branches: [main]
+    branches: [main, claude/build-a-bot-pages]
   workflow_dispatch:
 permissions:
   contents: read

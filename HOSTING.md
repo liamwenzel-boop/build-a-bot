@@ -25,4 +25,4 @@ All of these serve HTTPS, which is required for the service worker and install.
 
 ## Live
 
-Chosen host: GitHub Pages (public repo `liamwenzel-boop/build-a-bot`). `.github/workflows/pages.yml` runs the engine tests and publishes `web/` on every push to `main`: https://liamwenzel-boop.github.io/build-a-bot/
+Chosen host: GitHub Pages (public repo `liamwenzel-boop/build-a-bot`). `.github/workflows/pages.yml` runs the engine tests and publishes `web/` on every push to `main` or `claude/build-a-bot-pages` (Claude only pushes `claude/` branches): https://liamwenzel-boop.github.io/build-a-bot/
