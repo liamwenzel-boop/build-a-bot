@@ -1,8 +1,8 @@
 # Robot Toolbox: Build-a-Bot (phone app)
 
 **The app is the installable web app (PWA) in `web/`.** It is mobile-first, works offline, and can be added to a
-home screen on iPhone (Safari: Share, then Add to Home Screen) and Android (Install prompt). Liam chose this over
-the native app on 2026-12-07, because the native app needs Xcode and would need a paid account to publish.
+home screen on iPhone (Safari: Share, then Add to Home Screen) and Android (Install prompt). A native SwiftUI
+version is in `BuildABot/`.
 
 ## Web app (`web/`)
 | File | What |
