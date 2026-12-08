@@ -22,3 +22,7 @@ All of these serve HTTPS, which is required for the service worker and install.
 ## Not possible without paying
 - **iPhone App Store or TestFlight:** Apple Developer Program, US$99 a year. A PWA installs from Safari without it.
 - **Google Play:** a one-time US$25 developer fee, plus a TWA wrapper. Not needed: Chrome on Android installs the PWA directly.
+
+## Live
+
+Chosen host: GitHub Pages (public repo `liamwenzel-boop/build-a-bot`). `.github/workflows/pages.yml` runs the engine tests and publishes `web/` on every push to `main`: https://liamwenzel-boop.github.io/build-a-bot/
