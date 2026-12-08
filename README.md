@@ -22,7 +22,7 @@ Debug URL flags: `?fresh=1` (clear progress), `&unlockAll=1`, `&autoplay=<missio
 Checks:
 ```
 node tools/test_web_engine.mjs     # 202 logic checks
-node tools/check_web_parity.mjs "$HOME/Movies/Wenzel Robotics YouTube/game/index.html"
+node tools/check_web_parity.mjs "<path to the web game index.html>"
 ```
 Screenshots of every mission passing and failing at 375×812: `screenshots/web/`.
 Hosting options: `HOSTING.md`. Nothing is deployed.
@@ -33,7 +33,7 @@ Hosting options: `HOSTING.md`. Nothing is deployed.
 
 
 A SwiftUI iOS app version of the Build-a-Bot browser game
-(`~/Movies/Wenzel Robotics YouTube/game/index.html`). You plug open-source robotics libraries into a
+(the series web game, `game/index.html`). You plug open-source robotics libraries into a
 wheeled one-arm home helper robot, press Run, and watch which step works.
 
 **Platform: native SwiftUI for iOS 17+.** It is free to build and run in the iOS Simulator and on your
@@ -88,7 +88,7 @@ Debug launch arguments: `-resetProgress`, `-unlockAll`, `-autoplay <mission>:<pa
 
 Checks that need no Xcode:
 ```
-node tools/check_web_parity.mjs "$HOME/Movies/Wenzel Robotics YouTube/game/index.html"
+node tools/check_web_parity.mjs "<path to the web game index.html>"
 tools/test_core.sh
 ```
 
