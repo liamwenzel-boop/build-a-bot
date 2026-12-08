@@ -3,7 +3,7 @@
 import fs from 'node:fs'; import {execFileSync} from 'node:child_process'; import assert from 'node:assert/strict';
 const here = new URL('..', import.meta.url).pathname;
 const web = JSON.parse(execFileSync('node', [here + 'tools/extract_web_data.mjs', process.argv[2]], {encoding: 'utf8'}));
-const app = JSON.parse(fs.readFileSync(here + 'BuildABot/Resources/game-data.json', 'utf8'));
+const app = JSON.parse(fs.readFileSync(here + 'web/game-data.json', 'utf8'));
 assert.deepEqual(app.categories, web.categories, 'categories differ');
 assert.deepEqual(app.libraries, web.libraries, 'libraries differ');
 assert.deepEqual(app.eigenUsers, web.eigenUsers, 'eigenUsers differ');

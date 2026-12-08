@@ -1,4 +1,36 @@
-# Robot Toolbox: Build-a-Bot (iPhone app)
+# Robot Toolbox: Build-a-Bot (phone app)
+
+**The app is the installable web app (PWA) in `web/`.** It is mobile-first, works offline, and can be added to a
+home screen on iPhone (Safari: Share, then Add to Home Screen) and Android (Install prompt). Liam chose this over
+the native app on 2026-12-07, because the native app needs Xcode and would need a paid account to publish.
+
+## Web app (`web/`)
+| File | What |
+|---|---|
+| `web/game-data.json` | **The one game-data file** (categories, 40 libraries, 7 missions). The Swift app reads it through a symlink |
+| `web/engine.js` | The browser game's `working()`, `why()` and `run()` with the same behaviour, plus progress, daily challenge and solver |
+| `web/app.js`, `web/app.css`, `web/index.html` | Screens (home and campaign, mission, codex, about), the animated robot, synthesised sound, vibration |
+| `web/sw.js`, `web/manifest.webmanifest`, `web/icons/` | Offline service worker, install manifest, icons (192, 512, maskable, apple-touch) |
+
+Run it locally:
+```
+cd web && python3 -m http.server 8765     # then open http://localhost:8765 at a phone size
+```
+Debug URL flags: `?fresh=1` (clear progress), `&unlockAll=1`, `&autoplay=<mission>:<pass|fail>`, `&still=1`
+(no animations, for screenshots).
+
+Checks:
+```
+node tools/test_web_engine.mjs     # 202 logic checks
+node tools/check_web_parity.mjs "$HOME/Movies/Wenzel Robotics YouTube/game/index.html"
+```
+Screenshots of every mission passing and failing at 375×812: `screenshots/web/`.
+Hosting options: `HOSTING.md`. Nothing is deployed.
+
+---
+
+# Native SwiftUI version (parked)
+
 
 A SwiftUI iOS app version of the Build-a-Bot browser game
 (`~/Movies/Wenzel Robotics YouTube/game/index.html`). You plug open-source robotics libraries into a
@@ -36,7 +68,7 @@ nothing to host.
 ## Layout
 | Path | What |
 |---|---|
-| `BuildABot/Resources/game-data.json` | The single game-data file: categories, libraries, missions |
+| `BuildABot/Resources/game-data.json` | Symlink to `web/game-data.json` |
 | `BuildABot/Core/` | Pure-Swift game logic: an exact port of the web game's `working()`, `why()` and `run()`, plus progress, daily challenge and solver |
 | `BuildABot/App/` | SwiftUI screens: Home, Mission, Robot, Codex, About, Feedback |
 | `BuildABot.xcodeproj` | Xcode 16+ project (synchronised folder, so new files are picked up automatically) |
